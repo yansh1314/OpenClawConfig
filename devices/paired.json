@@ -1,0 +1,80 @@
+{
+  "aea8a5f843c6820babd17efa74def2e7d4bd6f3bc3e23cf4501b49f5d2d2e7f0": {
+    "deviceId": "aea8a5f843c6820babd17efa74def2e7d4bd6f3bc3e23cf4501b49f5d2d2e7f0",
+    "publicKey": "lvBMbWT-1tCDhbD-5_D4lzwnAcTvlVqdB2LlraVF71s",
+    "platform": "Win32",
+    "clientId": "openclaw-control-ui",
+    "clientMode": "webchat",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "d8QvDbpEloV-3TuLr20id6UytbVTphqu_U8FFpz5OLI",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing"
+        ],
+        "createdAtMs": 1772953341574,
+        "lastUsedAtMs": 1772963219127
+      }
+    },
+    "createdAtMs": 1772953341574,
+    "approvedAtMs": 1772953341574
+  },
+  "296601afdb8af78516fac1c87afc8c1ac32594ca2c2cd27bbd656b1a3488f9a9": {
+    "deviceId": "296601afdb8af78516fac1c87afc8c1ac32594ca2c2cd27bbd656b1a3488f9a9",
+    "publicKey": "nWcedcT5ftOibBuUjq-VitUFNBp-9A4cbUy0eMDHb3s",
+    "platform": "linux",
+    "clientId": "cli",
+    "clientMode": "cli",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "-722Hl88k6nJyv2aA3k2YtHcw-FOTq4vzyJX3QpmHew",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing",
+          "operator.read",
+          "operator.write"
+        ],
+        "createdAtMs": 1772955249407,
+        "lastUsedAtMs": 1772959651657
+      }
+    },
+    "createdAtMs": 1772955249407,
+    "approvedAtMs": 1772955249407
+  }
+}
