@@ -1,10 +1,10 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.3.7",
-    "lastTouchedAt": "2026-03-08T09:39:57.271Z"
+    "lastTouchedAt": "2026-03-13T05:52:33.574Z"
   },
   "wizard": {
-    "lastRunAt": "2026-03-08T09:39:57.245Z",
+    "lastRunAt": "2026-03-13T05:52:33.557Z",
     "lastRunVersion": "2026.3.7",
     "lastRunCommand": "doctor",
     "lastRunMode": "local"
@@ -12,7 +12,14 @@
   "logging": {
     "level": "info"
   },
-  "browser": {},
+  "browser": {
+    "profiles": {
+      "remote": {
+        "cdpUrl": "http://localhost:9222",
+        "color": "#00FF00"
+      }
+    }
+  },
   "auth": {
     "profiles": {
       "minimax-cn:default": {
@@ -60,7 +67,7 @@
         },
         "minimax-cn/MiniMax-M2.1": {}
       },
-      "workspace": "/home/ysh/.openclaw/workspace"
+      "workspace": ".openclaw/workspace"
     }
   },
   "tools": {
@@ -115,7 +122,7 @@
     "bind": "loopback",
     "auth": {
       "mode": "token",
-      "token": "oc-ae950c710f69b8b26bc33f9314ca62ab"
+      "token": "de2686787509e8521ed02b20c73e794b3e8d12d0cfd8a2a7"
     },
     "tailscale": {
       "mode": "off",
@@ -124,14 +131,52 @@
   },
   "plugins": {
     "load": {
-      "paths": []
+      "paths": [
+        ""
+      ]
     },
     "slots": {
-      "memory": ""
+      "memory": "memory-lancedb-pro"
     },
     "entries": {
       "telegram": {
         "enabled": true
+      },
+      "memory-lancedb-pro": {
+        "enabled": true,
+        "config": {
+          "embedding": {
+            "apiKey": "jina_170597f8eb784b139bc07320a8a4e594YoHJ1KBAdalz21ngUixMdRdnQgCp",
+            "model": "jina-embeddings-v5-text-small",
+            "baseURL": "https://api.jina.ai/v1",
+            "dimensions": 1024,
+            "taskQuery": "retrieval.query",
+            "taskPassage": "retrieval.passage",
+            "normalized": true
+          },
+          "autoCapture": true,
+          "autoRecall": true,
+          "autoRecallMinLength": 8,
+          "autoRecallTopK": 3,
+          "autoRecallExcludeReflection": true,
+          "autoRecallMaxAgeDays": 30,
+          "autoRecallMaxEntriesPerKey": 10,
+          "retrieval": {
+            "mode": "hybrid",
+            "candidatePoolSize": 20,
+            "minScore": 0.45,
+            "hardMinScore": 0.35,
+            "rerank": "cross-encoder",
+            "rerankApiKey": "jina_170597f8eb784b139bc07320a8a4e594YoHJ1KBAdalz21ngUixMdRdnQgCp",
+            "rerankModel": "jina-reranker-v3",
+            "rerankEndpoint": "https://api.jina.ai/v1/rerank",
+            "rerankProvider": "jina",
+            "recencyHalfLifeDays": 14,
+            "recencyWeight": 0.1,
+            "filterNoise": true
+          },
+          "sessionStrategy": "systemSessionMemory"
+        }
       }
     }
   }
