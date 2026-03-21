@@ -1,5 +1,11 @@
 # MEMORY.md
 
+## 用户偏好
+- 开发框架：Drupal 10
+
+## 约定
+- 用户说「记住」的内容 → 自动保存到 memory-lancedb-pro 插件数据库
+
 ## 2026-03-10
 
 ### Gateway Token 问题修复

@@ -211,6 +211,83 @@ The goal: Be helpful without being annoying. Check in a few times a day, do usef
 
 This is a starting point. Add your own conventions, style, and rules as you figure out what works.
 
+## 🧠 Memory Hygiene — LanceDB 记忆规范
+
+### Rule 1 — 双层记忆存储
+每个踩坑/经验教训 → 立刻存两条记忆：
+- **技术层**: `Pitfall: [症状]. Cause: [根因]. Fix: [方案]. Prevention: [预防]`
+  (category: fact, importance ≥ 0.8)
+- **原则层**: `Decision principle ([标签]): [行为规则]. Trigger: [何时]. Action: [做什么]`
+  (category: decision, importance ≥ 0.85)
+
+### Rule 2 — LanceDB 卫生
+- 记忆必须短小精炼（< 500 字符）
+- 不要存原始对话摘要
+- 用 `openclaw memory-pro import` 手动导入重要内容
+
+### Rule 3 — 重试前先回忆
+任何工具调用失败 → 先 memory_recall 搜索相关关键词 → 再重试
+
+### Rule 4 — 改代码前确认目标
+确认改的是 `memory-lancedb-pro` 而不是内置的 `memory-lancedb`
+
+### Rule 5 — 改插件代码必须清缓存
+改了 `plugins/` 下的 .ts 文件后 → 必须 `rm -rf /tmp/jiti/` → 再重启 Gateway
+
+---
+
+## Sub-Agent Orchestration
+
+### Model Selection Strategy
+
+Choose the right model for the job to balance cost and quality:
+
+| Level | Use Case | Model | Thinking |
+|-------|----------|-------|----------|
+| Simple | Weather, calendar, status checks, single data fetches | minimax-portal/MiniMax-M2.1 | off |
+| Medium | Search summaries, document drafting, multi-step info gathering | openai-codex/gpt-5.2 | low |
+| Complex | Code review, architecture analysis, security audits, multi-dimensional decisions | openai-codex/gpt-5.2 | high |
+
+**Principles:**
+- Start with the cheapest model that gets the job done; upgrade only when needed
+- When unsure, go with Medium
+- Never assign Opus models to Sub-Agents — that's main Agent territory
+
+### Common Workflows
+
+**Daily Brief** — Triggered by "daily brief" or morning heartbeat:
+1. Spawn 4 parallel Sub-Agents (Simple level):
+   - Weather: Next 24h for Shanghai
+   - Calendar: Today's meetings and todos
+   - Email: Urgent unread summary
+   - News: Top 5 AI/Agent updates
+2. Aggregate into a structured brief
+3. Send via current channel
+
+**Tech Research** — When user asks to research multiple topics:
+1. Spawn one Sub-Agent per topic (Medium level)
+2. Each searches 3-5 recent articles, summarizes key points in <300 words
+3. Aggregate and compare findings
+
+**Code Review** — Triggered by "review code" or "review":
+1. Spawn one Sub-Agent (Complex level), 5-minute timeout
+2. Check: security vulnerabilities, type safety, error handling, architecture soundness
+3. Return: issue list + severity + fix suggestions
+
+**Batch Document Processing** — When handling multiple docs:
+1. Spawn one Sub-Agent per document (level based on complexity)
+2. Extract key info, return structured JSON
+3. Aggregate and compare
+
+### General Constraints
+
+- Max 5 parallel Sub-Agents to avoid rate limits
+- Each Sub-Agent task must be self-contained (they don't see SOUL.md or USER.md)
+- Timeouts: 60s for Simple, 180s for Medium, 600s for Complex
+- Default `cleanup: "delete"` after completion unless logs are explicitly requested
+
+---
+
 ## Git 提交规范
 
 **重要：每次提交必须使用中文描述提交内容**
