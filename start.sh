@@ -3,8 +3,8 @@
 
 cd ~/.openclaw
 
-# 清除所有代理设置
-unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy all_proxy
+# 代理设置（使用 SOCKS5 代理）
+export all_proxy=socks5://127.0.0.1:7897
 
 # 启动 Gateway
 npx openclaw gateway
